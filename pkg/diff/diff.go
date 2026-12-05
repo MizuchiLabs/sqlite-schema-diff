@@ -216,7 +216,7 @@ func diffTableColumns(from, to *schema.Table) []Change {
 			// Use regex to ensure word boundaries
 			oldNameLower := regexp.QuoteMeta(strings.ToLower(oldCol.Name))
 			re := regexp.MustCompile(`\b` + oldNameLower + `\b`)
-			fromNormRenamed := re.ReplaceAllString(fromNorm, strings.ToLower(newCol.Name))
+			fromNormRenamed := re.ReplaceAllLiteralString(fromNorm, strings.ToLower(newCol.Name))
 
 			// A drop plus an add of a matching column is indistinguishable
 			// from a rename. Guess rename to keep the data, but mark it

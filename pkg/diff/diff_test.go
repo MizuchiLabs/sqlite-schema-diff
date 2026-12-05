@@ -1097,6 +1097,27 @@ func TestDiff_RenameColumnNamedInLiteral(t *testing.T) {
 	assert.Equal(t, []ChangeType{RenameColumn}, changeTypes(diffTableColumns(from, to)))
 }
 
+func TestDiff_RenameToNameWithDollar(t *testing.T) {
+	from := &schema.Table{
+		Name: "t",
+		Columns: []schema.Column{
+			{Name: "id", Type: "INTEGER", PrimaryKey: 1},
+			{Name: "a", Type: "TEXT"},
+		},
+		SQL: `CREATE TABLE t (id INTEGER PRIMARY KEY, a TEXT)`,
+	}
+	to := &schema.Table{
+		Name: "t",
+		Columns: []schema.Column{
+			{Name: "id", Type: "INTEGER", PrimaryKey: 1},
+			{Name: "b$1", Type: "TEXT"},
+		},
+		SQL: `CREATE TABLE t (id INTEGER PRIMARY KEY, b$1 TEXT)`,
+	}
+
+	assert.Equal(t, []ChangeType{RenameColumn}, changeTypes(diffTableColumns(from, to)))
+}
+
 func TestDiff_RenameWithChangedLiteralRecreates(t *testing.T) {
 	from := &schema.Table{
 		Name: "t",
