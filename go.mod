@@ -7,7 +7,7 @@ toolchain go1.27.5
 require (
 	github.com/mizuchilabs/kata v0.2.1
 	github.com/stretchr/testify v1.12.1
-	github.com/urfave/cli/v3 v3.14.0
+	github.com/urfave/cli/v3 v3.15.0
 	modernc.org/sqlite v1.64.0
 )
 
